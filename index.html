@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b12">
+
+    <title>A36 Control Deck</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <div>
+            <div class="eyebrow">REMOTE CONTROL SYSTEM</div>
+            <h1>A36 <span>CONTROL DECK</span></h1>
+            <p class="subtitle">YOUR PC. YOUR COMMAND.</p>
+        </div>
+
+        <div class="connection">
+            <span class="dot"></span>
+            <span id="connectionText">CONNECTING</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- QUICK CONTROLS -->
+        <section class="control-section quick-section">
+
+            <div class="section-heading">
+                <h2>QUICK CONTROLS</h2>
+                <span>01 // CONTROL</span>
+            </div>
+
+            <div class="deck-grid">
+
+                <button class="deck-button blue" data-action="spotify">
+                    <span class="button-icon">♫</span>
+                    <span class="button-title">SPOTIFY</span>
+                    <span class="button-sub">LAUNCH APP</span>
+                </button>
+
+                <button class="deck-button blue" data-action="discord">
+                    <span class="button-icon">◉</span>
+                    <span class="button-title">DISCORD</span>
+                    <span class="button-sub">LAUNCH APP</span>
+                </button>
+
+                <button class="deck-button blue" data-action="previous">
+                    <span class="button-icon">|◀</span>
+                    <span class="button-title">PREVIOUS</span>
+                    <span class="button-sub">TRACK</span>
+                </button>
+
+                <button class="deck-button blue" data-action="playpause">
+                    <span class="button-icon">▶Ⅱ</span>
+                    <span class="button-title">PLAY / PAUSE</span>
+                    <span class="button-sub">MEDIA CONTROL</span>
+                </button>
+
+                <button class="deck-button blue" data-action="next">
+                    <span class="button-icon">▶|</span>
+                    <span class="button-title">NEXT</span>
+                    <span class="button-sub">TRACK</span>
+                </button>
+
+                <button class="deck-button blue" data-action="mute">
+                    <span class="button-icon">◖×</span>
+                    <span class="button-title">MUTE</span>
+                    <span class="button-sub">PC AUDIO</span>
+                </button>
+
+                <button class="deck-button blue" data-action="volumeDown">
+                    <span class="button-icon">−</span>
+                    <span class="button-title">VOL DOWN</span>
+                    <span class="button-sub">PC AUDIO</span>
+                </button>
+
+                <button class="deck-button blue" data-action="volumeUp">
+                    <span class="button-icon">+</span>
+                    <span class="button-title">VOL UP</span>
+                    <span class="button-sub">PC AUDIO</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- GAMING CENTER -->
+        <section class="control-section gaming-section">
+
+            <div class="section-heading">
+                <h2>GAMING CENTER</h2>
+                <span>02 // GAMING</span>
+            </div>
+
+            <div class="deck-grid">
+
+                <button class="deck-button red" data-action="gta">
+                    <span class="button-icon">V</span>
+                    <span class="button-title">GTA V</span>
+                    <span class="button-sub">LAUNCH GAME</span>
+                </button>
+
+                <button class="deck-button red" data-action="cs2">
+                    <span class="button-icon">◎</span>
+                    <span class="button-title">COUNTER-STRIKE 2</span>
+                    <span class="button-sub">LAUNCH GAME</span>
+                </button>
+
+                <button class="deck-button red" data-action="steam">
+                    <span class="button-icon">◈</span>
+                    <span class="button-title">STEAM</span>
+                    <span class="button-sub">LAUNCH CLIENT</span>
+                </button>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>A36 CONTROL DECK</span>
+        <span>LOCAL NETWORK // V1.0</span>
+    </footer>
+
+</div>
+
+<div id="toast">CONTROL DECK INITIALIZED</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
