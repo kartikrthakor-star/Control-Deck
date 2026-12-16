@@ -3,14 +3,15 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
-from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
-from comtypes import CLSCTX_ALL
+from pycaw.pycaw import AudioUtilities
 import subprocess
 import ctypes
 import comtypes
-# USE THE FOLLOWING 2 COMMANDS TO START THE BACKEND SERVER AND USE THE DECK.
-#.\.venv\Scripts\Activate.ps1
-#python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+# USE THE FOLLOWING 3 COMMANDS TO START THE BACKEND SERVER:
+# Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+# .\.venv\Scripts\Activate.ps1
+# python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
 app = FastAPI(title="Control Deck")
 
@@ -29,9 +30,7 @@ def press_media_key(key):
 
 def get_volume_controller():
     comtypes.CoInitialize()
-
     device = AudioUtilities.GetSpeakers()
-
     return device.EndpointVolume
 
 
@@ -57,13 +56,23 @@ def status():
 def run_action(request: ActionRequest):
 
     launch_actions = {
-    "discord": ["cmd", "/c", "start", "", "discord:"],
-    "spotify": ["cmd", "/c", "start", "", "spotify:"],
-    "steam": ["cmd", "/c", "start", "", "steam:"],
+        "discord": ["cmd", "/c", "start", "", "discord:"],
+        "spotify": ["cmd", "/c", "start", "", "spotify:"],
+        "steam": ["cmd", "/c", "start", "", "steam:"],
+        "brave": ["cmd", "/c", "start", "", "brave"],
 
-    "cs2": ["cmd", "/c", "start", "", "steam://run/730"],
-    "gta": ["cmd", "/c", "start", "", "steam://run/3240220"]
-}
+        "cs2": ["cmd", "/c", "start", "", "steam://run/730"],
+        "gta": ["cmd", "/c", "start", "", "steam://run/3240220"],
+        "warzone": ["cmd", "/c", "start", "", "steam://run/1938090"]
+    }
+
+    # Website shortcuts: open directly in Brave on the PC
+    website_actions = {
+        "youtube": "https://www.youtube.com/",
+        "reddit": "https://www.reddit.com/?feed=home",
+        "faceit": "https://www.faceit.com/en/home",
+        "gmail": "https://mail.google.com/mail/u/0/#inbox"
+    }
 
     media_actions = {
         "previous": 0xB1,
@@ -83,6 +92,19 @@ def run_action(request: ActionRequest):
         if action in launch_actions:
             subprocess.Popen(launch_actions[action], shell=False)
 
+        elif action in website_actions:
+            subprocess.Popen(
+                [
+                    "cmd",
+                    "/c",
+                    "start",
+                    "",
+                    "brave",
+                    website_actions[action]
+                ],
+                shell=False
+            )
+
         elif action in media_actions:
             press_media_key(media_actions[action])
 
@@ -90,10 +112,7 @@ def run_action(request: ActionRequest):
             volume = get_volume_controller()
 
             if action == "mute":
-                volume.SetMute(
-                    not volume.GetMute(),
-                    None
-                )
+                volume.SetMute(not volume.GetMute(), None)
 
             elif action == "volumeUp":
                 current = volume.GetMasterVolumeLevelScalar()

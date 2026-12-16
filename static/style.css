@@ -1,0 +1,423 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080b12;
+    color: #eaf2ff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #36bfff;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-size: clamp(23px, 5vw, 36px);
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+h1 span {
+    color: #35bfff;
+}
+
+.subtitle {
+    color: #66758e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 7px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #9baac0;
+    white-space: nowrap;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 12px #f59e0b;
+}
+
+.dot.online {
+    background: #20e6a1;
+    box-shadow: 0 0 12px #20e6a1;
+}
+
+/* SECTION LAYOUT */
+
+.control-section {
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 3px solid;
+    min-height: 28px;
+}
+
+.section-heading h2 {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-heading span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #66758e;
+}
+
+/* SECTION COLORS */
+
+.quick-section .section-heading {
+    border-color: #35bfff;
+}
+
+.quick-section .section-heading h2 {
+    color: #48c5ff;
+}
+
+.gaming-section .section-heading {
+    border-color: #ff526b;
+}
+
+.gaming-section .section-heading h2 {
+    color: #ff647a;
+}
+
+/* BUTTON GRID */
+
+.deck-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+/* QUICK CONTROLS: ALWAYS 3 COLUMNS */
+
+.quick-section .deck-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+.deck-button {
+    min-width: 0;
+    min-height: 125px;
+
+    background: rgba(17, 25, 39, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 13px;
+    padding: 17px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+.deck-button:active {
+    transform: scale(0.94);
+    filter: brightness(1.35);
+}
+
+.button-icon {
+    font-size: 31px;
+    font-weight: 700;
+}
+
+.button-title {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.button-sub {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #8795aa;
+    text-align: center;
+}
+
+/* BLUE: QUICK CONTROLS */
+
+.blue {
+    border-color: #247fba;
+    box-shadow: inset 0 0 20px #168cdd12;
+}
+
+.blue .button-icon {
+    color: #38baff;
+}
+
+/* RED: GAMING */
+
+.red {
+    border-color: #a33e50;
+    box-shadow: inset 0 0 20px #ef444412;
+}
+
+.red .button-icon {
+    color: #ff647a;
+}
+
+/* PURPLE: SYSTEM */
+
+.purple {
+    border-color: #7752b9;
+    box-shadow: inset 0 0 20px #9259e912;
+}
+
+.purple .button-icon {
+    color: #b28aff;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 35px;
+    padding-top: 15px;
+    border-top: 1px solid #1d2939;
+    color: #52627a;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* TOAST */
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+
+    background: #162438;
+    border: 1px solid #35bfff;
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    color: #dff6ff;
+    font-size: 11px;
+    transition: 0.25s;
+    z-index: 10;
+    text-align: center;
+    max-width: 90%;
+}
+
+#toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px;
+    }
+
+    header {
+        margin-bottom: 28px;
+    }
+
+    .deck-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .deck-button {
+        min-height: 112px;
+        padding: 12px 5px;
+    }
+
+    .button-title {
+        font-size: 10px;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 350px) {
+    .gaming-section .deck-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-section .deck-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Compact landscape layout */
+@media (orientation: landscape) and (max-height: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .app {
+        padding: 0;
+    }
+
+    .deck-grid {
+        gap: 9px;
+    }
+
+    .deck-button {
+        min-height: 95px;
+        padding: 10px 6px;
+    }
+
+    .quick-section .deck-button {
+        min-height: 90px;
+    }
+}
+
+/* ===== A36 CONTROL DECK: TOPOGRAPHIC WALLPAPER ===== */
+
+
+/* ===== TOPOGRAPHIC WALLPAPER ===== */
+
+
+/* ===== CUSTOM TOPOGRAPHIC WALLPAPER ===== */
+
+body {
+    background-color: #080b10;
+    background-image: url("/static/wp.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    animation: wallpaperDrift 100s ease-in-out infinite alternate;
+}
+
+@keyframes wallpaperDrift {
+    from {
+        background-position: 45% 45%;
+    }
+    to {
+        background-position: 55% 55%;
+    }
+}
+
+
+@keyframes topoDrift {
+    from { background-position: 0 0; }
+    to { background-position: 450px 450px; }
+}
+
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}
+
+
+/* ===== A36 CONTROL DECK: FINAL VISUAL THEME ===== */
+
+/* Aldrich font across the website */
+@import url('https://fonts.googleapis.com/css2?family=Aldrich&display=swap');
+
+* {
+    font-family: 'Aldrich', sans-serif;
+    font-weight: 700;
+}
+
+/* Main title: pure white */
+h1 {
+    color: #ffffff !important;
+}
+
+/* Glass buttons: thicker, subtle borders */
+.deck-button {
+    background: rgba(17, 25, 39, 0.08) !important;
+
+    border-width: 2px !important;
+    border-style: solid !important;
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+/* QUICK CONTROLS: Electric blue */
+.quick-section .deck-button {
+    border-color: rgb(0, 17, 255) !important;
+    box-shadow: inset 0 0 12px rgba(9, 25, 251, 0.08);
+}
+
+/* GAMING CENTER: Bright red */
+.gaming-section .deck-button {
+    border-color: rgb(255, 0, 0) !important;
+    box-shadow: inset 0 0 12px rgba(245, 8, 8, 0.08);
+}
+
+/* Keep the title white regardless of section styling */
+h1, .app h1 {
+    color: #ffffff !important;
+}
+
+/* WEB SHORTCUTS: FOUR BUTTONS IN ONE ROW */
+
+.web-heading {
+    margin-top: 24px;
+}
+
+.website-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.website-grid .deck-button {
+    min-width: 0;
+}
